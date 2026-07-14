@@ -34,6 +34,8 @@ public class Cart {
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItem> items = new ArrayList<>();
 
+    public Double discountedTotal;
+
     public Cart() {
         // Default constructor
     }
@@ -107,5 +109,13 @@ public class Cart {
 
     public List<CartItem> getItems() {
         return items;
+    }
+
+    public Double getDiscountedTotal() {
+        return discountedTotal;
+    }
+
+    public void setDiscountedTotal(Double discountedTotal) {
+        this.discountedTotal = discountedTotal;
     }
 }
