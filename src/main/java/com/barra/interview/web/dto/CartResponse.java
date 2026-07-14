@@ -10,13 +10,14 @@ public record CartResponse(
         Long id,
         CartStatus status,
         List<CartItemResponse> items,
-        BigDecimal total
+        BigDecimal total,
+        Double discountedTotal
 ) {
 
     public static CartResponse from(Cart cart) {
         List<CartItemResponse> items = cart.getItems().stream()
                 .map(CartItemResponse::from)
                 .toList();
-        return new CartResponse(cart.getId(), cart.getStatus(), items, cart.getTotal());
+        return new CartResponse(cart.getId(), cart.getStatus(), items, cart.getTotal(), cart.getDiscountedTotal());
     }
 }
